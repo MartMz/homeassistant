@@ -1,0 +1,828 @@
+
+type: custom:mushroom-template-card
+entity: sensor.UG_Fe_Zi_Ost_Heizraum
+primary: |
+  {% set s = states('sensor.UG_Fe_Zi_Ost_Heizraum') %}
+  {% if s in ['closed', 'tilted', 'open'] %}
+    Heizraum
+  {% else %}
+    Unbekannt
+  {% endif %}
+secondary: |
+  {% set s = states('sensor.UG_Fe_Zi_Ost_Heizraum') %}
+  {% if s == 'closed' %}
+    geschlossen
+  {% elif s == 'tilted' %}
+    gekippt
+  {% elif s == 'open' %}
+    offen
+  {% else %}
+    Zustand: {{ s }}
+  {% endif %}
+icon: |
+  {% set s = states('sensor.UG_Fe_Zi_Ost_Heizraum') %}
+  {% if s == 'closed' %}
+    mdi:window-closed
+  {% elif s == 'tilted' %}
+    mdi:window-open-variant
+  {% elif s == 'open' %}
+    mdi:window-open
+  {% else %}
+    mdi:help-circle
+  {% endif %}
+icon_color: |
+  {% set s = states('sensor.UG_Fe_Zi_Ost_Heizraum') %}
+  {% if s == 'closed' %}
+    green
+  {% elif s == 'tilted' %}
+    yellow
+  {% elif s == 'open' %}
+    red
+  {% else %}
+    grey
+  {% endif %}
+tap_action:
+  action: more-info
+
+
+
+type: custom:mushroom-template-card
+entity: sensor.UG_Fe_Zi_Sued_Waschk
+primary: |
+  {% set s = states('sensor.UG_Fe_Zi_Sued_Waschk') %}
+  {% if s in ['closed', 'tilted', 'open'] %}
+    Waschküche
+  {% else %}
+    Unbekannt
+  {% endif %}
+secondary: |
+  {% set s = states('sensor.UG_Fe_Zi_Sued_Waschk') %}
+  {% if s == 'closed' %}
+    geschlossen
+  {% elif s == 'tilted' %}
+    gekippt
+  {% elif s == 'open' %}
+    offen
+  {% else %}
+    Zustand: {{ s }}
+  {% endif %}
+icon: |
+  {% set s = states('sensor.UG_Fe_Zi_Sued_Waschk') %}
+  {% if s == 'closed' %}
+    mdi:window-closed
+  {% elif s == 'tilted' %}
+    mdi:window-open-variant
+  {% elif s == 'open' %}
+    mdi:window-open
+  {% else %}
+    mdi:help-circle
+  {% endif %}
+icon_color: |
+  {% set s = states('sensor.UG_Fe_Zi_Sued_Waschk') %}
+  {% if s == 'closed' %}
+    green
+  {% elif s == 'tilted' %}
+    yellow
+  {% elif s == 'open' %}
+    red
+  {% else %}
+    grey
+  {% endif %}
+tap_action:
+  action: more-info
+
+
+
+type: custom:mushroom-template-card
+entity: sensor.hmip_srh_0007e0c99d4851
+primary: |
+  {% set s = states('sensor.hmip_srh_0007e0c99d4851') %}
+  {% if s in ['closed', 'tilted', 'open'] %}
+    Waschküche
+  {% else %}
+    Unbekannt
+  {% endif %}
+secondary: |
+  {% set s = states('sensor.hmip_srh_0007e0c99d4851') %}
+  {% if s == 'closed' %}
+    geschlossen
+  {% elif s == 'tilted' %}
+    gekippt
+  {% elif s == 'open' %}
+    offen
+  {% else %}
+    Zustand: {{ s }}
+  {% endif %}
+icon: |
+  {% set s = states('sensor.hmip_srh_0007e0c99d4851') %}
+  {% if s == 'closed' %}
+    mdi:window-closed
+  {% elif s == 'tilted' %}
+    mdi:window-open-variant
+  {% elif s == 'open' %}
+    mdi:window-open
+  {% else %}
+    mdi:help-circle
+  {% endif %}
+icon_color: |
+  {% set s = states('sensor.hmip_srh_0007e0c99d4851') %}
+  {% if s == 'closed' %}
+    green
+  {% elif s == 'tilted' %}
+    yellow
+  {% elif s == 'open' %}
+    red
+  {% else %}
+    grey
+  {% endif %}
+tap_action:
+  action: more-info
+
+
+
+type: custom:mushroom-template-card
+entity: sensor.hmip_srh_0007e0c99d4afb
+primary: |
+  {% set s = states('sensor.hmip_srh_0007e0c99d4afb') %}
+  {% if s in ['closed', 'tilted', 'open'] %}
+    Treppenhaus
+  {% else %}
+    Unbekannt
+  {% endif %}
+secondary: |
+  {% set s = states('sensor.hmip_srh_0007e0c99d4afb') %}
+  {% if s == 'closed' %}
+    geschlossen
+  {% elif s == 'tilted' %}
+    gekippt
+  {% elif s == 'open' %}
+    offen
+  {% else %}
+    Zustand: {{ s }}
+  {% endif %}
+icon: |
+  {% set s = states('sensor.hmip_srh_0007e0c99d4afb') %}
+  {% if s == 'closed' %}
+    mdi:window-closed
+  {% elif s == 'tilted' %}
+    mdi:window-open-variant
+  {% elif s == 'open' %}
+    mdi:window-open
+  {% else %}
+    mdi:help-circle
+  {% endif %}
+icon_color: |
+  {% set s = states('sensor.hmip_srh_0007e0c99d4afb') %}
+  {% if s == 'closed' %}
+    green
+  {% elif s == 'tilted' %}
+    yellow
+  {% elif s == 'open' %}
+    red
+  {% else %}
+    grey
+  {% endif %}
+tap_action:
+  action: more-info
+
+
+
+type: custom:mushroom-template-card
+entity: sensor.hmip_srh_0007e0c99d4852
+primary: |
+  {% set s = states('sensor.hmip_srh_0007e0c99d4852') %}
+  {% if s in ['closed', 'tilted', 'open'] %}
+    Treppenhaus
+  {% else %}
+    Unbekannt
+  {% endif %}
+secondary: |
+  {% set s = states('sensor.hmip_srh_0007e0c99d4852') %}
+  {% if s == 'closed' %}
+    geschlossen
+  {% elif s == 'tilted' %}
+    gekippt
+  {% elif s == 'open' %}
+    offen
+  {% else %}
+    Zustand: {{ s }}
+  {% endif %}
+icon: |
+  {% set s = states('sensor.hmip_srh_0007e0c99d4852') %}
+  {% if s == 'closed' %}
+    mdi:window-closed
+  {% elif s == 'tilted' %}
+    mdi:window-open-variant
+  {% elif s == 'open' %}
+    mdi:window-open
+  {% else %}
+    mdi:help-circle
+  {% endif %}
+icon_color: |
+  {% set s = states('sensor.hmip_srh_0007e0c99d4852') %}
+  {% if s == 'closed' %}
+    green
+  {% elif s == 'tilted' %}
+    yellow
+  {% elif s == 'open' %}
+    red
+  {% else %}
+    grey
+  {% endif %}
+tap_action:
+  action: more-info
+
+
+
+type: custom:mushroom-template-card
+entity: sensor.OG_Bad_FensterL
+primary: |
+  {% set s = states('sensor.OG_Bad_FensterL') %}
+  {% if s in ['closed', 'tilted', 'open'] %}
+    Bad
+  {% else %}
+    Unbekannt
+  {% endif %}
+secondary: |
+  {% set s = states('sensor.OG_Bad_FensterL') %}
+  {% if s == 'closed' %}
+    geschlossen
+  {% elif s == 'tilted' %}
+    gekippt
+  {% elif s == 'open' %}
+    offen
+  {% else %}
+    Zustand: {{ s }}
+  {% endif %}
+icon: |
+  {% set s = states('sensor.OG_Bad_FensterL') %}
+  {% if s == 'closed' %}
+    mdi:window-closed
+  {% elif s == 'tilted' %}
+    mdi:window-open-variant
+  {% elif s == 'open' %}
+    mdi:window-open
+  {% else %}
+    mdi:help-circle
+  {% endif %}
+icon_color: |
+  {% set s = states('sensor.OG_Bad_FensterL') %}
+  {% if s == 'closed' %}
+    green
+  {% elif s == 'tilted' %}
+    yellow
+  {% elif s == 'open' %}
+    red
+  {% else %}
+    grey
+  {% endif %}
+tap_action:
+  action: more-info
+
+
+
+type: custom:mushroom-template-card
+entity: sensor.OG_BaTuer_WoZi_Balkontuer
+primary: |
+  {% set s = states('sensor.OG_BaTuer_WoZi_Balkontuer') %}
+  {% if s in ['closed', 'tilted', 'open'] %}
+    Wohnzimmer/Balkon
+  {% else %}
+    Unbekannt
+  {% endif %}
+secondary: |
+  {% set s = states('sensor.OG_BaTuer_WoZi_Balkontuer') %}
+  {% if s == 'closed' %}
+    geschlossen
+  {% elif s == 'tilted' %}
+    gekippt
+  {% elif s == 'open' %}
+    offen
+  {% else %}
+    Zustand: {{ s }}
+  {% endif %}
+icon: |
+  {% set s = states('sensor.OG_BaTuer_WoZi_Balkontuer') %}
+  {% if s == 'closed' %}
+    mdi:window-closed
+  {% elif s == 'tilted' %}
+    mdi:window-open-variant
+  {% elif s == 'open' %}
+    mdi:window-open
+  {% else %}
+    mdi:help-circle
+  {% endif %}
+icon_color: |
+  {% set s = states('sensor.OG_BaTuer_WoZi_Balkontuer') %}
+  {% if s == 'closed' %}
+    green
+  {% elif s == 'tilted' %}
+    yellow
+  {% elif s == 'open' %}
+    red
+  {% else %}
+    grey
+  {% endif %}
+tap_action:
+  action: more-info
+
+
+
+type: custom:mushroom-template-card
+entity: sensor.hmip_srh_0007E0C99D4853
+primary: |
+  {% set s = states('sensor.hmip_srh_0007E0C99D4853') %}
+  {% if s in ['closed', 'tilted', 'open'] %}
+    Büro (Ost)
+  {% else %}
+    Unbekannt
+  {% endif %}
+secondary: |
+  {% set s = states('sensor.hmip_srh_0007E0C99D4853') %}
+  {% if s == 'closed' %}
+    geschlossen
+  {% elif s == 'tilted' %}
+    gekippt
+  {% elif s == 'open' %}
+    offen
+  {% else %}
+    Zustand: {{ s }}
+  {% endif %}
+icon: |
+  {% set s = states('sensor.hmip_srh_0007E0C99D4853') %}
+  {% if s == 'closed' %}
+    mdi:window-closed
+  {% elif s == 'tilted' %}
+    mdi:window-open-variant
+  {% elif s == 'open' %}
+    mdi:window-open
+  {% else %}
+    mdi:help-circle
+  {% endif %}
+icon_color: |
+  {% set s = states('sensor.hmip_srh_0007E0C99D4853') %}
+  {% if s == 'closed' %}
+    green
+  {% elif s == 'tilted' %}
+    yellow
+  {% elif s == 'open' %}
+    red
+  {% else %}
+    grey
+  {% endif %}
+tap_action:
+  action: more-info
+
+
+
+type: custom:mushroom-template-card
+entity: sensor.OG_Fe_Kueche_Nord
+primary: |
+  {% set s = states('sensor.OG_Fe_Kueche_Nord') %}
+  {% if s in ['closed', 'tilted', 'open'] %}
+    Küche
+  {% else %}
+    Unbekannt
+  {% endif %}
+secondary: |
+  {% set s = states('sensor.OG_Fe_Kueche_Nord') %}
+  {% if s == 'closed' %}
+    geschlossen
+  {% elif s == 'tilted' %}
+    gekippt
+  {% elif s == 'open' %}
+    offen
+  {% else %}
+    Zustand: {{ s }}
+  {% endif %}
+icon: |
+  {% set s = states('sensor.OG_Fe_Kueche_Nord') %}
+  {% if s == 'closed' %}
+    mdi:window-closed
+  {% elif s == 'tilted' %}
+    mdi:window-open-variant
+  {% elif s == 'open' %}
+    mdi:window-open
+  {% else %}
+    mdi:help-circle
+  {% endif %}
+icon_color: |
+  {% set s = states('sensor.OG_Fe_Kueche_Nord') %}
+  {% if s == 'closed' %}
+    green
+  {% elif s == 'tilted' %}
+    yellow
+  {% elif s == 'open' %}
+    red
+  {% else %}
+    grey
+  {% endif %}
+tap_action:
+  action: more-info
+
+
+
+type: custom:mushroom-template-card
+entity: sensor.OG_Fe_Zi_SuedOst_Buero_Sued
+primary: |
+  {% set s = states('sensor.OG_Fe_Zi_SuedOst_Buero_Sued') %}
+  {% if s in ['closed', 'tilted', 'open'] %}
+    Büro/Balkon
+  {% else %}
+    Unbekannt
+  {% endif %}
+secondary: |
+  {% set s = states('sensor.OG_Fe_Zi_SuedOst_Buero_Sued') %}
+  {% if s == 'closed' %}
+    geschlossen
+  {% elif s == 'tilted' %}
+    gekippt
+  {% elif s == 'open' %}
+    offen
+  {% else %}
+    Zustand: {{ s }}
+  {% endif %}
+icon: |
+  {% set s = states('sensor.OG_Fe_Zi_SuedOst_Buero_Sued') %}
+  {% if s == 'closed' %}
+    mdi:window-closed
+  {% elif s == 'tilted' %}
+    mdi:window-open-variant
+  {% elif s == 'open' %}
+    mdi:window-open
+  {% else %}
+    mdi:help-circle
+  {% endif %}
+icon_color: |
+  {% set s = states('sensor.OG_Fe_Zi_SuedOst_Buero_Sued') %}
+  {% if s == 'closed' %}
+    green
+  {% elif s == 'tilted' %}
+    yellow
+  {% elif s == 'open' %}
+    red
+  {% else %}
+    grey
+  {% endif %}
+tap_action:
+  action: more-info
+
+
+
+type: custom:mushroom-template-card
+entity: sensor.OG_FeWe_EssZi
+primary: |
+  {% set s = states('sensor.OG_FeWe_EssZi') %}
+  {% if s in ['closed', 'tilted', 'open'] %}
+    Esszimmer(West)
+  {% else %}
+    Unbekannt
+  {% endif %}
+secondary: |
+  {% set s = states('sensor.OG_FeWe_EssZi') %}
+  {% if s == 'closed' %}
+    geschlossen
+  {% elif s == 'tilted' %}
+    gekippt
+  {% elif s == 'open' %}
+    offen
+  {% else %}
+    Zustand: {{ s }}
+  {% endif %}
+icon: |
+  {% set s = states('sensor.OG_FeWe_EssZi') %}
+  {% if s == 'closed' %}
+    mdi:window-closed
+  {% elif s == 'tilted' %}
+    mdi:window-open-variant
+  {% elif s == 'open' %}
+    mdi:window-open
+  {% else %}
+    mdi:help-circle
+  {% endif %}
+icon_color: |
+  {% set s = states('sensor.OG_FeWe_EssZi') %}
+  {% if s == 'closed' %}
+    green
+  {% elif s == 'tilted' %}
+    yellow
+  {% elif s == 'open' %}
+    red
+  {% else %}
+    grey
+  {% endif %}
+tap_action:
+  action: more-info
+
+
+
+type: custom:mushroom-template-card
+entity: sensor.OG_SchZi_FensterOst
+primary: |
+  {% set s = states('sensor.OG_SchZi_FensterOst') %}
+  {% if s in ['closed', 'tilted', 'open'] %}
+    Schlafzimmer
+  {% else %}
+    Unbekannt
+  {% endif %}
+secondary: |
+  {% set s = states('sensor.OG_SchZi_FensterOst') %}
+  {% if s == 'closed' %}
+    geschlossen
+  {% elif s == 'tilted' %}
+    gekippt
+  {% elif s == 'open' %}
+    offen
+  {% else %}
+    Zustand: {{ s }}
+  {% endif %}
+icon: |
+  {% set s = states('sensor.OG_SchZi_FensterOst') %}
+  {% if s == 'closed' %}
+    mdi:window-closed
+  {% elif s == 'tilted' %}
+    mdi:window-open-variant
+  {% elif s == 'open' %}
+    mdi:window-open
+  {% else %}
+    mdi:help-circle
+  {% endif %}
+icon_color: |
+  {% set s = states('sensor.OG_SchZi_FensterOst') %}
+  {% if s == 'closed' %}
+    green
+  {% elif s == 'tilted' %}
+    yellow
+  {% elif s == 'open' %}
+    red
+  {% else %}
+    grey
+  {% endif %}
+tap_action:
+  action: more-info
+
+
+
+type: custom:mushroom-template-card
+entity: sensor.DG_Bad_FensterR
+primary: |
+  {% set s = states('sensor.DG_Bad_FensterR') %}
+  {% if s in ['closed', 'tilted', 'open'] %}
+    Bad
+  {% else %}
+    Unbekannt
+  {% endif %}
+secondary: |
+  {% set s = states('sensor.DG_Bad_FensterR') %}
+  {% if s == 'closed' %}
+    geschlossen
+  {% elif s == 'tilted' %}
+    gekippt
+  {% elif s == 'open' %}
+    offen
+  {% else %}
+    Zustand: {{ s }}
+  {% endif %}
+icon: |
+  {% set s = states('sensor.DG_Bad_FensterR') %}
+  {% if s == 'closed' %}
+    mdi:window-closed
+  {% elif s == 'tilted' %}
+    mdi:window-open-variant
+  {% elif s == 'open' %}
+    mdi:window-open
+  {% else %}
+    mdi:help-circle
+  {% endif %}
+icon_color: |
+  {% set s = states('sensor.DG_Bad_FensterR') %}
+  {% if s == 'closed' %}
+    green
+  {% elif s == 'tilted' %}
+    yellow
+  {% elif s == 'open' %}
+    red
+  {% else %}
+    grey
+  {% endif %}
+tap_action:
+  action: more-info
+
+
+
+type: custom:mushroom-template-card
+entity: sensor.DG_Fe_KiZi_Ost_Jannik
+primary: |
+  {% set s = states('sensor.DG_Fe_KiZi_Ost_Jannik') %}
+  {% if s in ['closed', 'tilted', 'open'] %}
+    Jannik (Ost)
+  {% else %}
+    Unbekannt
+  {% endif %}
+secondary: |
+  {% set s = states('sensor.DG_Fe_KiZi_Ost_Jannik') %}
+  {% if s == 'closed' %}
+    geschlossen
+  {% elif s == 'tilted' %}
+    gekippt
+  {% elif s == 'open' %}
+    offen
+  {% else %}
+    Zustand: {{ s }}
+  {% endif %}
+icon: |
+  {% set s = states('sensor.DG_Fe_KiZi_Ost_Jannik') %}
+  {% if s == 'closed' %}
+    mdi:window-closed
+  {% elif s == 'tilted' %}
+    mdi:window-open-variant
+  {% elif s == 'open' %}
+    mdi:window-open
+  {% else %}
+    mdi:help-circle
+  {% endif %}
+icon_color: |
+  {% set s = states('sensor.DG_Fe_KiZi_Ost_Jannik') %}
+  {% if s == 'closed' %}
+    green
+  {% elif s == 'tilted' %}
+    yellow
+  {% elif s == 'open' %}
+    red
+  {% else %}
+    grey
+  {% endif %}
+tap_action:
+  action: more-info
+
+
+
+type: custom:mushroom-template-card
+entity: sensor.DG_Fe_KiZi_West_Niklas
+primary: |
+  {% set s = states('sensor.DG_Fe_KiZi_West_Niklas') %}
+  {% if s in ['closed', 'tilted', 'open'] %}
+    Niklas (west)
+  {% else %}
+    Unbekannt
+  {% endif %}
+secondary: |
+  {% set s = states('sensor.DG_Fe_KiZi_West_Niklas') %}
+  {% if s == 'closed' %}
+    geschlossen
+  {% elif s == 'tilted' %}
+    gekippt
+  {% elif s == 'open' %}
+    offen
+  {% else %}
+    Zustand: {{ s }}
+  {% endif %}
+icon: |
+  {% set s = states('sensor.DG_Fe_KiZi_West_Niklas') %}
+  {% if s == 'closed' %}
+    mdi:window-closed
+  {% elif s == 'tilted' %}
+    mdi:window-open-variant
+  {% elif s == 'open' %}
+    mdi:window-open
+  {% else %}
+    mdi:help-circle
+  {% endif %}
+icon_color: |
+  {% set s = states('sensor.DG_Fe_KiZi_West_Niklas') %}
+  {% if s == 'closed' %}
+    green
+  {% elif s == 'tilted' %}
+    yellow
+  {% elif s == 'open' %}
+    red
+  {% else %}
+    grey
+  {% endif %}
+tap_action:
+  action: more-info
+
+
+
+type: custom:mushroom-template-card
+entity: binary_sensor.DG_DaFe_KiZi_Ost_Jannik
+primary: |
+  {% set s = states('binary_sensor.DG_DaFe_KiZi_Ost_Jannik') %}
+  {% if s in ['on', 'open'] %}
+    Jannik (DF)
+  {% else %}
+    Jannik (DF)
+  {% endif %}
+secondary: |
+  {% set s = states('binary_sensor.DG_DaFe_KiZi_Ost_Jannik') %}
+  {% if s in ['on', 'open'] %}
+    offen
+  {% elif s in ['off', 'closed'] %}
+    geschlossen
+  {% else %}
+    Zustand: {{ s }}
+  {% endif %}
+icon: |
+  {% set s = states('binary_sensor.DG_DaFe_KiZi_Ost_Jannik') %}
+  {% if s in ['on', 'open'] %}
+    mdi:window-open
+  {% elif s in ['off', 'closed'] %}
+    mdi:window-closed
+  {% else %}
+    mdi:help-circle
+  {% endif %}
+icon_color: |
+  {% set s = states('binary_sensor.DG_DaFe_KiZi_Ost_Jannik') %}
+  {% if s in ['on', 'open'] %}
+    red
+  {% elif s in ['off', 'closed'] %}
+    green
+  {% else %}
+    grey
+  {% endif %}
+tap_action:
+  action: more-info
+
+
+
+type: custom:mushroom-template-card
+entity: binary_sensor.DG_DaFe_KiZi_West_Niklas
+primary: |
+  {% set s = states('binary_sensor.DG_DaFe_KiZi_West_Niklas') %}
+  {% if s in ['on', 'open'] %}
+    Niklas (DF)
+  {% else %}
+    Niklas (DF)
+  {% endif %}
+secondary: |
+  {% set s = states('binary_sensor.DG_DaFe_KiZi_West_Niklas') %}
+  {% if s in ['on', 'open'] %}
+    offen
+  {% elif s in ['off', 'closed'] %}
+    geschlossen
+  {% else %}
+    Zustand: {{ s }}
+  {% endif %}
+icon: |
+  {% set s = states('binary_sensor.DG_DaFe_KiZi_West_Niklas') %}
+  {% if s in ['on', 'open'] %}
+    mdi:window-open
+  {% elif s in ['off', 'closed'] %}
+    mdi:window-closed
+  {% else %}
+    mdi:help-circle
+  {% endif %}
+icon_color: |
+  {% set s = states('binary_sensor.DG_DaFe_KiZi_West_Niklas') %}
+  {% if s in ['on', 'open'] %}
+    red
+  {% elif s in ['off', 'closed'] %}
+    green
+  {% else %}
+    grey
+  {% endif %}
+tap_action:
+  action: more-info
+
+
+
+type: custom:mushroom-template-card
+entity: binary_sensor.DG_DaFe_Trempel
+primary: |
+  {% set s = states('binary_sensor.DG_DaFe_Trempel') %}
+  {% if s in ['on', 'open'] %}
+    Trempel
+  {% else %}
+    Trempel
+  {% endif %}
+secondary: |
+  {% set s = states('binary_sensor.DG_DaFe_Trempel') %}
+  {% if s in ['on', 'open'] %}
+    offen
+  {% elif s in ['off', 'closed'] %}
+    geschlossen
+  {% else %}
+    Zustand: {{ s }}
+  {% endif %}
+icon: |
+  {% set s = states('binary_sensor.DG_DaFe_Trempel') %}
+  {% if s in ['on', 'open'] %}
+    mdi:window-open
+  {% elif s in ['off', 'closed'] %}
+    mdi:window-closed
+  {% else %}
+    mdi:help-circle
+  {% endif %}
+icon_color: |
+  {% set s = states('binary_sensor.DG_DaFe_Trempel') %}
+  {% if s in ['on', 'open'] %}
+    red
+  {% elif s in ['off', 'closed'] %}
+    green
+  {% else %}
+    grey
+  {% endif %}
+tap_action:
+  action: more-info
+
+

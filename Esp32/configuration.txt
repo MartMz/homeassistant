@@ -1,0 +1,139 @@
+ 
+
+esphome:
+  name: esptest
+  friendly_name: ESPtest
+
+esp32:
+  board: esp32-c3-devkitm-1
+  framework:
+    type: esp-idf
+
+# Enable logging
+logger:
+
+# Enable Home Assistant API
+# ----------------------------------------------------------
+# Optional: Service zum Setzen einzelner LEDs
+# So kannst du LED 0–9 gezielt in Home Assistant ansteuern
+# ----------------------------------------------------------
+
+api:
+  encryption:
+    key: "ipdbU3mLOArftoBVMOTxgpjOrxiBh/ggebFYEKmD4wk="
+
+  services:
+    - service: set_led
+      variables:
+        index: int
+        red: int
+        green: int
+        blue: int
+      then:
+        - light.addressable_set:
+            id: grove_leds
+            range_from: !lambda 'return index;'
+            range_to: !lambda 'return index;'
+            red: !lambda 'return red / 255.0;'
+            green: !lambda 'return green / 255.0;'
+            blue: !lambda 'return blue / 255.0;'
+
+ota:
+  - platform: esphome
+    password: "ae1e76806881eef9118a3a79ef08a495"
+
+wifi:
+  ssid: "MERZ"
+  password: "26signum3"
+
+  ap:
+    ssid: "Esptest Fallback Hotspot"
+    password: "v92HihmRZWVC"
+
+captive_portal:
+
+# ---------------------------------------------------
+# I2C-Bus für den PCF8574 definieren
+# ---------------------------------------------------
+i2c:
+  sda: GPIO6      # SDA-Pin am ESP32-C3 (anpassen!)
+  scl: GPIO7      # SCL-Pin am ESP32-C3 (anpassen!)
+  scan: true
+  id: bus_a
+
+# ---------------------------------------------------
+# PCF8574 I/O-Expander konfigurieren
+# ---------------------------------------------------
+pcf8574:
+  - id: "pcf8574_hub"
+    address: 0x20   # Standardadresse, ggf. anpassen (A0–A2)
+    i2c_id: bus_a
+
+# ---------------------------------------------------
+# LED-Schalter über PCF8574
+# ---------------------------------------------------
+switch:
+  - platform: gpio
+    name: "LED Rot (PCF8574)"
+    pin:
+      pcf8574: pcf8574_hub
+      number: 0     # P0 → LED Rot
+      mode: OUTPUT
+      inverted: false
+
+  - platform: gpio
+    name: "LED Orange (PCF8574)"
+    pin:
+      pcf8574: pcf8574_hub
+      number: 1     # P1 → LED Orange
+      mode: OUTPUT
+      inverted: false
+
+# ----------------------------------------------------------
+# Aktiver Grove Piezo-Buzzer
+# wird wie ein Schalter behandelt (ein/aus)
+# ----------------------------------------------------------
+
+  - platform: gpio
+    name: "Grove Buzzer"
+    id: buzzer
+    pin: GPIO18
+    inverted: false
+
+# ---------------------------------------------------
+# ADC-Spannungsmessung (unverändert)
+# ---------------------------------------------------
+sensor:
+  - platform: adc
+    pin: GPIO0
+    name: "ESP32 Versorgungsspannung"
+    attenuation: 11db
+    update_interval: 30s
+    filters:
+      - multiply: 2.0   # Spannungsteiler-Korrektur
+      - round: 2
+
+
+# ----------------------------------------------------------
+# RGB LED Stick (10x WS2813)
+# ----------------------------------------------------------
+# Verwende neuere Plattform:
+# platform: esp32_rmt_led_strip
+# Funktioniert mit ESP32, ESP32-S2/S3/C3
+#
+# WICHTIG: WS2813 verwenden GRB oder RGB je nach Batch.
+# Sollte die Farbreihenfolge nicht stimmen → GRB<->RGB ändern.
+# ----------------------------------------------------------
+
+light:
+  - platform: esp32_rmt_led_strip
+    id: grove_leds
+    name: "Grove LED Stick"
+    pin: GPIO5              # Datenleitung des LED-Sticks
+    num_leds: 10            # Grove Stick = 10 LEDs
+    rgb_order: GRB          # bei WS2813 meist GRB
+    chipset: ws2812         # für WS2812/WS2813
+    default_transition_length: 0s
+
+
+

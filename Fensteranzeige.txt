@@ -1,0 +1,248 @@
+var sndMsg = 1;
+var force = 0;
+
+!var source = dom.GetObject("$src$");
+!var maxTemp = dom.GetObject("maximale Temperatur");
+!if (source) {
+!  if (source.Value() > maxTemp.Variable()) {
+!    maxTemp.Variable(source.Value());
+!  }
+!} else {
+!  var wds = dom.GetObject("AußenThermometer:1");
+!  var curTemp = wds.DPByHssDP("ACTUAL_TEMPERATURE");
+!  maxTemp.Variable(curTemp.Value());
+!}
+
+force = dom.GetObject("RefreshDisplay").Variable();
+WriteLine("force");
+WriteLine(force);
+!force = 1;
+
+! Ist der Status
+! Drehgriffsensor
+! 0 => Fenster geschlossen,
+! 1 => Fenster gekippt
+! 2 => Fenster offen
+var CONST_DREHGRIFF_CLOSED = 0;
+var CONST_DREHGRIFF_TILTED = 1;
+var CONST_DREHGRIFF_OPEN   = 2;
+
+! Fensterkontakt
+! 0 => Fenster geschlossen,
+! 1 => Fenster offen
+var CONST_FENSTER_KONTAKT_CLOSED = 0;
+var CONST_FENSTER_KONTAKT_OPEN   = 1;
+
+! DG_Bad_FensterR:1
+! DG_DaFe_KiZi_Ost(Jannik):1
+! DG_DaFe_KiZi_West(Niklas):1
+! DG_DaFe_Trempel:1
+! DG_Fe_KiZi_Ost(Jannik):1
+! DG_Fe_KiZi_West(Niklas):1
+
+! Fenster DG
+var dp = -1;
+var state_DG_Bad_FensterR   = dom.GetObject("DG_Bad_FensterR:1").DPByHssDP("STATE").Value();
+var state_DG_DaFe_KiZi_Ost  = dom.GetObject("DG_DaFe_KiZi_Ost(Jannik):1").DPByHssDP("STATE").Value();
+var state_DG_DaFe_KiZi_West = dom.GetObject("DG_DaFe_KiZi_West(Niklas):1").DPByHssDP("STATE").Value();
+var state_DG_DaFe_Trempel   = dom.GetObject("DG_DaFe_Trempel:1").DPByHssDP("STATE").Value();
+var state_DG_Fe_KiZi_Ost    = dom.GetObject("DG_Fe_KiZi_Ost(Jannik):1").DPByHssDP("STATE").Value();
+var state_DG_Fe_KiZi_West   = dom.GetObject("DG_Fe_KiZi_West(Niklas):1").DPByHssDP("STATE").Value();
+
+WriteLine(state_DG_Bad_FensterR);
+WriteLine(state_DG_DaFe_KiZi_Ost);
+WriteLine(state_DG_DaFe_KiZi_West);
+WriteLine(state_DG_DaFe_Trempel);
+WriteLine(state_DG_Fe_KiZi_Ost);
+WriteLine(state_DG_Fe_KiZi_West);
+
+! Fenster OG
+var state_OG_Bad_FensterL             = dom.GetObject("OG_Bad_FensterL:1").DPByHssDP("STATE").Value();
+var state_OG_BaTuer_WoZi_Balkontuer   = dom.GetObject("OG_BaTuer_WoZi_Balkontuer:1").DPByHssDP("STATE").Value();
+var state_OG_Fe_Zi_SuedOst_Buero_Sued = dom.GetObject("OG_Fe_Zi_SuedOst_Buero_Sued:1").DPByHssDP("STATE").Value();
+var state_OG_FeWe_EssZi               = dom.GetObject("OG_FeWe_EssZi:1").DPByHssDP("STATE").Value();
+
+WriteLine(state_OG_Bad_FensterL);
+WriteLine(state_OG_BaTuer_WoZi_Balkontuer);
+WriteLine(state_OG_Fe_Zi_SuedOst_Buero_Sued);
+WriteLine(state_OG_FeWe_EssZi);
+
+! Fenster UG
+var state_UG_Fe_Zi_Ost_Heizraum       = dom.GetObject("UG_Fe_Zi_Ost_Heizraum:1").DPByHssDP("STATE").Value();
+WriteLine(state_UG_Fe_Zi_Ost_Heizraum);
+
+
+
+var obj_zeile1 = dom.GetObject("messageZeile1");
+var obj_zeile2 = dom.GetObject("messageZeile2");
+var obj_zeile3 = dom.GetObject("messageZeile3");
+var obj_zeile4 = dom.GetObject("messageZeile4");
+var obj_zeile5 = dom.GetObject("messageZeile5");
+
+
+string myMessageZ1 = " ";
+string myMessageZ2 = " ";
+string myMessageZ3 = " ";
+string myMessageZ4 = " ";
+string myMessageZ5 = " ";
+string myMessageX = " ";
+!if( (dp == CONST_DREHGRIFF_OPEN ) ) {
+!  WriteLine("is open");
+!}
+
+!
+! DG
+!
+if( (state_DG_Bad_FensterR == CONST_DREHGRIFF_CLOSED) &&
+    (state_DG_DaFe_KiZi_Ost  == CONST_FENSTER_KONTAKT_CLOSED) &&
+    (state_DG_DaFe_KiZi_West == CONST_FENSTER_KONTAKT_CLOSED) &&
+    (state_DG_DaFe_Trempel   == CONST_FENSTER_KONTAKT_CLOSED) &&
+    (state_DG_Fe_KiZi_Ost    == CONST_DREHGRIFF_CLOSED) &&
+    (state_DG_Fe_KiZi_West   == CONST_DREHGRIFF_CLOSED)   )
+{
+    ! alle Fenster geschlossen
+    myMessageZ1 = "DG geschlossen";
+} else {
+    ! eines ist in einem andere Zustand, mind. eines komplett offen?
+    if( (state_DG_Bad_FensterR == CONST_DREHGRIFF_OPEN) ||
+        (state_DG_DaFe_KiZi_Ost  == CONST_FENSTER_KONTAKT_OPEN) ||
+        (state_DG_DaFe_KiZi_West == CONST_FENSTER_KONTAKT_OPEN) ||
+        (state_DG_DaFe_Trempel   == CONST_FENSTER_KONTAKT_OPEN) ||
+        (state_DG_Fe_KiZi_Ost    == CONST_DREHGRIFF_OPEN) ||
+        (state_DG_Fe_KiZi_West   == CONST_DREHGRIFF_OPEN)   ) {
+        ! ein Fenster ist mind. offen
+        myMessageZ1 = "DG offen";
+    } else {
+        ! also muss gekippt sein.
+        myMessageZ1 = "DG gekippt";
+    }
+}
+
+
+
+!
+! OG
+!
+if( (state_OG_Bad_FensterL             == CONST_DREHGRIFF_CLOSED) &&
+    (state_OG_BaTuer_WoZi_Balkontuer   == CONST_DREHGRIFF_CLOSED) &&
+    (state_OG_Fe_Zi_SuedOst_Buero_Sued == CONST_DREHGRIFF_CLOSED) &&
+    (state_OG_FeWe_EssZi               == CONST_DREHGRIFF_CLOSED)   )
+{
+    ! alle Fenster geschlossen
+    myMessageZ2 = "OG geschlossen";
+} else {
+    ! eines ist in einem andere Zustand, mind. eines komplett offen?
+    if( (state_OG_Bad_FensterL             == CONST_DREHGRIFF_OPEN) ||
+        (state_OG_BaTuer_WoZi_Balkontuer   == CONST_DREHGRIFF_OPEN) ||
+        (state_OG_Fe_Zi_SuedOst_Buero_Sued == CONST_DREHGRIFF_OPEN) ||
+        (state_OG_FeWe_EssZi               == CONST_DREHGRIFF_OPEN)   ) {
+        ! ein Fenster ist mind. offen
+        myMessageZ2 = "OG offen";
+    } else {
+        ! also muss gekippt sein.
+        myMessageZ2 = "OG gekippt";
+    }
+}
+
+
+
+!
+! UG
+!
+if( (state_UG_Fe_Zi_Ost_Heizraum == CONST_DREHGRIFF_CLOSED) )
+{
+    ! alle Fenster geschlossen
+    myMessageZ3 = "UG geschlossen";
+} else {
+    ! eines ist in einem andere Zustand, mind. eines komplett offen?
+    if( (state_UG_Fe_Zi_Ost_Heizraum == CONST_DREHGRIFF_OPEN) ) {
+        ! ein Fenster ist mind. offen
+        myMessageZ3 = "UG offen";
+    } else {
+        ! also muss gekippt sein.
+        myMessageZ3 = "UG gekippt";
+    }
+}
+
+
+!
+! Außentemperatur
+!
+var wds = dom.GetObject("AußenThermometer:1");
+var curTemp = wds.DPByHssDP("ACTUAL_TEMPERATURE");
+myMessageZ5=curTemp.Value().ToString(1) + " ^C";
+
+
+
+WriteLine(myMessageZ1);
+WriteLine(force);
+WriteLine(obj_zeile1.State());
+
+string Geraet = "OG_Display:3";
+if( (myMessageZ1 != obj_zeile1.State()) || force != 0 ) {
+    if( sndMsg == 1 ) {
+      string DisplayInhaltNeu1 = "{DDBC=WHITE,DDTC=BLACK,DDI=0,DDA=CENTER,DDS="#myMessageZ1#",DDID=1,DDC=true}";
+      channels.Get(Geraet).DPByHssDP("COMBINED_PARAMETER").State(DisplayInhaltNeu1);
+    }
+    obj_zeile1.State(myMessageZ1);
+    WriteLine("zeile 1");
+}
+
+WriteLine(myMessageZ2);
+WriteLine(obj_zeile2.State());
+
+if( (myMessageZ2 != obj_zeile2.State()) || force != 0 ) {
+    if( sndMsg == 1 ) {
+      string DisplayInhaltNeu2 = "{DDBC=WHITE,DDTC=BLACK,DDI=0,DDA=CENTER,DDS="#myMessageZ2#",DDID=2,DDC=true}";
+      channels.Get(Geraet).DPByHssDP("COMBINED_PARAMETER").State(DisplayInhaltNeu2);
+    }
+    obj_zeile2.State(myMessageZ2);
+    WriteLine("zeile 2");
+}
+
+WriteLine(myMessageZ3);
+WriteLine(obj_zeile3.State());
+if( (myMessageZ3 != obj_zeile3.State()) || force != 0 ) {
+    if( sndMsg == 1 ) {
+      string DisplayInhaltNeu3 = "{DDBC=WHITE,DDTC=BLACK,DDI=0,DDA=CENTER,DDS="#myMessageZ3#",DDID=3,DDC=true}";
+      channels.Get(Geraet).DPByHssDP("COMBINED_PARAMETER").State(DisplayInhaltNeu3);
+    }
+    obj_zeile3.State(myMessageZ3);
+    WriteLine("zeile 3");
+}
+
+
+! unused
+if( (myMessageX != obj_zeile4.State()) || force != 0 ) {
+    if( sndMsg == 1 ) {
+      !string DisplayInhaltNeu1 = "{DDBC=WHITE,DDTC=BLACK,DDI=0,DDA=CENTER,DDS="#myMessageX#",DDID=4,DDC=true}";
+      !channels.Get(Geraet).DPByHssDP("COMBINED_PARAMETER").State(DisplayInhaltNeu1);
+    }
+    obj_zeile4.State(myMessageX);
+    WriteLine("zeile 4");
+}
+
+! Außentemperatur
+WriteLine(myMessageZ5);
+WriteLine(obj_zeile5.State());
+if( (myMessageZ5 != obj_zeile5.State()) || force != 0 ) {
+    if( sndMsg == 1 ) {
+      string DisplayInhaltNeu1 = "{DDBC=BLACK,DDTC=WHITE,DDI=0,DDA=CENTER,DDS="#myMessageZ5#",DDID=5,DDC=true}";
+      channels.Get(Geraet).DPByHssDP("COMBINED_PARAMETER").State(DisplayInhaltNeu1);
+    }
+    obj_zeile5.State(myMessageZ5);
+    WriteLine("zeile 5");
+}
+
+
+dom.GetObject("RefreshDisplay").Variable(0);
+!WriteLine("force end");
+!WriteLine(force);
+
+!dp = dom.GetObject("OG_BaTuer_WoZi(Balkontür):1").DPByHssDP("STATE").Value();
+!WriteLine(dp);
+
+!dp = dom.GetObject("OG_Fe_Zi_SüdOst (Büro - Süd):1").DPByHssDP("STATE").Value();
+!WriteLine(dp);
+
+

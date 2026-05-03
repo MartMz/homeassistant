@@ -1,0 +1,71 @@
+Layout:
+
+Smart Control
+=============
+SmartChargeOff  PX
+Model Y
+    SmartCharge           InProgress/NotAvailable/Capable/Off
+    Haus        P0        (LED0)
+    Außen       P1        (LED1)
+ID.3
+    SmartCharge           InProgress/NotAvailable/Capable/Off
+    Haus        P2        (LED2)
+    Außen       P3        (LED3)
+
+Wallbox        Haus        Außen
+=======
+Eco+/Fast      P4 (LED4)    P5 (LED5)   (single: Eco+ / long: Fast / double: STOP)
+Phase          P6 (LED6)    P7 (LED7)   (single: 1ph / long: 3ph / double: auto)
+
+
+
+9 Taster
+8 LED's
+
+
+Versorgung, 5V gepuffert über Kondensator
+
+Boot-Pin
+GPIO0
+
+Messung Versorgungsspannung
+GPIO1
+
+Boot-Abhängigkeit
+GPIO2
+
+Strapping-Pin (Vorsicht)
+GPIO3
+
+Einzelner Input
+GPIO4
+
+WS2812 LED Kette
+GPIO5
+
+Taster, Portexpander i2c
+GPIO6
+GPIO7
+
+Statusanzeige Verbindung
+GPIO8
+
+Flash Pin
+GPIO9
+
+Interne LED Dev-Board
+GPIO10
+mit 330 Ohm Widerstand gegen Masse
+
+kein GPIO 11 -17
+
+Buzzer
+GPIO18
+
+Für alles verwendbar
+GPIO19
+GPIO20
+GPIO21
+
+
+

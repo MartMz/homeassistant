@@ -1,0 +1,55 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.0.3 Chrome/140.0.7339.249 Electron/38.7.0 Safari/537.36" version="29.0.3">
+  <diagram name="Seite-1" id="WPvvQ6pIvl9IHOy7I2c1">
+    <mxGraphModel dx="1176" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ucHmnbyb2WggbUhFcemE-1" value="Fenster werden geöffnet" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="320" y="40" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ucHmnbyb2WggbUhFcemE-2" value="DF Fenster offen - 10 Minuten Timer starten&lt;div&gt;Timer: &quot;&lt;b&gt;DachfensterSollOffen&lt;/b&gt;&quot; &quot;Starten&quot;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="280" y="110" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ucHmnbyb2WggbUhFcemE-3" value="&lt;div&gt;&lt;b&gt;DachfensterSollOffen&lt;/b&gt;&lt;/div&gt;abgelaufen?" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="315" y="190" width="170" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ucHmnbyb2WggbUhFcemE-4" value="Summer aus" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="530" y="660" width="140" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ucHmnbyb2WggbUhFcemE-5" value="Timer: &lt;b&gt;summerkurzdauer&lt;/b&gt; &quot;Starten&quot;" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="280" y="450" width="240" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ucHmnbyb2WggbUhFcemE-6" value="&lt;div&gt;Dachfenster &lt;br&gt;oder OG Fenster &lt;br&gt;geöffnet&lt;/div&gt;" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="315" y="300" width="170" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ucHmnbyb2WggbUhFcemE-7" value="Timer: &lt;b&gt;dgunddfoffenrepeat&lt;/b&gt;&amp;nbsp;&quot;Starten&quot;" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="280" y="500" width="240" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ucHmnbyb2WggbUhFcemE-8" value="&lt;div&gt;Einer der Timer&amp;nbsp;&lt;/div&gt;&lt;div&gt;abgelaufen?&lt;/div&gt;" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="315" y="560" width="170" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ucHmnbyb2WggbUhFcemE-9" value="Summer anschalten" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="280" y="400" width="240" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ucHmnbyb2WggbUhFcemE-10" value="&lt;h1 style=&quot;margin-top: 0px;&quot;&gt;2 - DF Fenster 10 Minuten offen – Summer&lt;/h1&gt;" style="text;html=1;whiteSpace=wrap;overflow=hidden;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="70" y="400" width="180" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="ucHmnbyb2WggbUhFcemE-11" value="&lt;h1 style=&quot;margin-top: 0px;&quot;&gt;&lt;span style=&quot;color: rgba(0, 0, 0, 0); font-family: monospace; font-size: 0px; font-weight: 400; text-wrap-mode: nowrap;&quot;&gt;%3CmxGraphModel%3E%3Croot%3E%3CmxCell%20id%3D%220%22%2F%3E%3CmxCell%20id%3D%221%22%20parent%3D%220%22%2F%3E%3CmxCell%20id%3D%222%22%20value%3D%22%26lt%3Bh1%20style%3D%26quot%3Bmargin-top%3A%200px%3B%26quot%3B%26gt%3B2%20-%20DF%20Fenster%2010%20Minuten%20offen%20%E2%80%93%20Summer%26lt%3B%2Fh1%26gt%3B%22%20style%3D%22text%3Bhtml%3D1%3BwhiteSpace%3Dwrap%3Boverflow%3Dhidden%3Brounded%3D0%3B%22%20vertex%3D%221%22%20parent%3D%221%22%3E%3CmxGeometry%20x%3D%2270%22%20y%3D%22400%22%20width%3D%22180%22%20height%3D%22120%22%20as%3D%22geometry%22%2F%3E%3C%2FmxCell%3E%3C%2Froot%3E%3C%2FmxGraphModel%3E&lt;/span&gt;&lt;/h1&gt;" style="text;html=1;whiteSpace=wrap;overflow=hidden;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="70" y="110" width="180" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="ucHmnbyb2WggbUhFcemE-13" value="&lt;h1 style=&quot;margin-top: 0px;&quot;&gt;1 - DF Fenster offen – 10 Minuten Timer starten&lt;/h1&gt;" style="text;html=1;whiteSpace=wrap;overflow=hidden;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="70" y="70" width="180" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="ucHmnbyb2WggbUhFcemE-15" value="&lt;div&gt;Summer?&lt;/div&gt;" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="315" y="660" width="170" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ucHmnbyb2WggbUhFcemE-16" value="&lt;div&gt;Repeat&lt;/div&gt;" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="315" y="720" width="170" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ucHmnbyb2WggbUhFcemE-17" value="Summer aus" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="790" width="140" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

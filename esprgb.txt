@@ -1,0 +1,230 @@
+esphome:
+  name: grove-status-panel
+
+esp32:
+  board: esp32-c3-devkitm-1
+  framework:
+    type: esp-idf
+
+# Enable logging
+logger:
+
+api:
+
+ota:
+  - platform: esphome
+    password: "ae1e76806881eef9118a3a79ef08a495"
+
+wifi:
+  ssid: "MERZ"
+  password: "26signum3"
+
+  ap:
+    ssid: "Esptest Fallback Hotspot"
+    password: "v92HihmRZWVC"
+
+captive_portal:
+# ----------------------------------------------------------
+# RGB LED Stick (10x WS2813)
+# ----------------------------------------------------------
+
+light:
+  # Die komplette LED-Kette (10 LEDs)
+  - platform: esp32_rmt_led_strip
+    id: grove_leds
+    name: "Grove LED Stick"
+    pin: GPIO5          # empfohlen, sicherer Pin
+    num_leds: 10
+    chipset: ws2812
+    rgb_order: GRB
+    default_transition_length: 0s
+
+  # --------------------------------------------------------
+  # 10 einzelne LED-Entitäten
+  # --------------------------------------------------------
+  - platform: partition
+    name: "LED 1"
+    segments:
+      - id: grove_leds
+        from: 0
+        to: 0
+
+  - platform: partition
+    name: "LED 2"
+    segments:
+      - id: grove_leds
+        from: 1
+        to: 1
+
+  - platform: partition
+    name: "LED 3"
+    segments:
+      - id: grove_leds
+        from: 2
+        to: 2
+
+  - platform: partition
+    name: "LED 4"
+    segments:
+      - id: grove_leds
+        from: 3
+        to: 3
+
+  - platform: partition
+    name: "LED 5"
+    segments:
+      - id: grove_leds
+        from: 4
+        to: 4
+
+  - platform: partition
+    name: "LED 6"
+    segments:
+      - id: grove_leds
+        from: 5
+        to: 5
+
+  - platform: partition
+    name: "LED 7"
+    segments:
+      - id: grove_leds
+        from: 6
+        to: 6
+
+  - platform: partition
+    name: "LED 8"
+    segments:
+      - id: grove_leds
+        from: 7
+        to: 7
+
+  - platform: partition
+    name: "LED 9"
+    segments:
+      - id: grove_leds
+        from: 8
+        to: 8
+
+  - platform: partition
+    name: "LED 10"
+    segments:
+      - id: grove_leds
+        from: 9
+        to: 9
+# ----------------------------------------------------------
+# Grove Piezo-Buzzer
+# ----------------------------------------------------------
+
+switch:
+  - platform: gpio
+    id: buzzer
+    name: "Grove Buzzer"
+    pin: GPIO18
+
+
+# ---------------------------------------------------
+# ADC-Spannungsmessung (unverändert)
+# ---------------------------------------------------
+sensor:
+  - platform: adc
+    pin: GPIO0
+    name: "ESP32 Versorgungsspannung"
+    attenuation: 12db
+    update_interval: 30s
+    filters:
+      - multiply: 2.0   # Spannungsteiler-Korrektur
+      - round: 2
+
+# ---------------------------------------------------
+# Eingang als Taster verwenden
+# ---------------------------------------------------
+binary_sensor:
+  # =======================
+  # TASTER 1 – GPIO6
+  # =======================
+  - platform: gpio
+    pin:
+      number: GPIO6
+      mode: INPUT_PULLUP
+      inverted: true
+    name: "Taster 1"
+    id: taster1
+
+    on_multi_click:
+      # Single Click
+      - timing:
+          - ON for at most 350ms
+          - OFF for at least 200ms
+        then:
+          - homeassistant.event:
+              event: esphome.button_event
+              data:
+                button: taster1
+                click_type: single
+
+      # Double Click
+      - timing:
+          - ON for at most 350ms
+          - OFF for at most 300ms
+          - ON for at most 350ms
+        then:
+          - homeassistant.event:
+              event: esphome.button_event
+              data:
+                button: taster1
+                click_type: double
+
+      # Long Click
+      - timing:
+          - ON for at least 1s
+        then:
+          - homeassistant.event:
+              event: esphome.button_event
+              data:
+                button: taster1
+                click_type: long
+
+  # =======================
+  # TASTER 2 – GPIO7
+  # =======================
+  - platform: gpio
+    pin:
+      number: GPIO7
+      mode: INPUT_PULLUP
+      inverted: true
+    name: "Taster 2"
+    id: taster2
+
+    on_multi_click:
+      # Single Click
+      - timing:
+          - ON for at most 350ms
+          - OFF for at least 200ms
+        then:
+          - homeassistant.event:
+              event: esphome.button_event
+              data:
+                button: taster2
+                click_type: single
+
+      # Double Click
+      - timing:
+          - ON for at most 350ms
+          - OFF for at most 300ms
+          - ON for at most 350ms
+        then:
+          - homeassistant.event:
+              event: esphome.button_event
+              data:
+                button: taster2
+                click_type: double
+
+      # Long Click
+      - timing:
+          - ON for at least 1s
+        then:
+          - homeassistant.event:
+              event: esphome.button_event
+              data:
+                button: taster2
+                click_type: long

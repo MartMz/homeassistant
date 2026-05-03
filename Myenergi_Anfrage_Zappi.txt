@@ -1,0 +1,18 @@
+Hallo,
+
+Installiert 08.22
+Installation: 2x Zappi2.0! (Master / Slave), 1 Hub, 3x Harvi (PV, Netz, Akku 1ph).
+Dies funktionierte soweit ganz gut, als das Update 3.x →5.x kam hatte ich Verbindungsprobleme zu meiner Slave Zappi.
+Daraufhin habe ich in jede Zappi das optionale Ethernetboard eingebaut und per Netzwerk gekoppelt (in mein Hausnetz eingebunden)
+Danach lief wieder alles reibungslos.
+Da ich inzwischen ein HomeAssiastant am Laufen habe und einen Octopus Go Tarif gebucht, habe ich die myenergi Integration installiert.
+Mit dem tollen "Beifang" ich bekomme alle Sensorwerte von der PV geliefert. Zudem war das Ziel, eine einfache Umschaltung zwischen Smart laden (Octopus) und Eco+ (Überschussladen) automatisiert über eine Oberfläche zu realisieren und nicht mit 2 Apps rumzumachen.
+Allerdings bekomme ich inzwischen häufig auf beiden Zappi's gleichzeitig einen Kommunikationsfehler #26. Leider kann ich den ganeuen Zeitpunkt nicht ganz einkreisen, aber ich vermute meistens dann, wenn ich an der HA Konfiguration etwas ändere oder der HA nacht sein Update durchführt (gefühlt aber nicht immer)
+Ihr digitaler Kollege hat mir jetzt auch prompt von der Nutzung von HA in Verbindung mit myenergi abgeraten. Will und kann das aber nicht ganz glauben. HA ist jetzt mal ein System, über das ich einfach mehrere Hersteller miteinander vernünftig verknüpfen kann ohne ein Informatikstudium zu haben.
+In meiner Verzweiflung habe ich jetzt versucht über einen Managed Switch 2x Zappi und 1x Hub die Ports der Geräte etwas zu "filtern", dass nicht jeder Müll durchgereicht wird. Aber das scheint noch nicht zu fruchten.
+Frage ist, ob ich da überhaupt auf dem richtigen Weg bin .... der digitale Kumpel meinete noch ich soll die Integration entfernen und schauen. Allerdings gehen dann ein paar meiner Regeln nicht mehr die auf die CT Werte der PV aufbauen.
+
+Es wäre nett wenn ich dazu etwas fundiertes Feedback bekommen würde, denn bisher machen die beiden Zappi's ihren Job super.
+
+Grüße
+Martin

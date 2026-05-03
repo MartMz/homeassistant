@@ -1,0 +1,108 @@
+- sensor:
+    - name: "DF Fensterstatus"
+      unique_id: df_fensterstatus
+      state: >
+        {% set fenster = [
+          states('sensor.dg_dafe_kizi_ost'),
+          states('sensor.dg_dafe_kizi_west'),
+          states('sensor.dg_dafe_trempel')
+        ] %}
+        {% if 'open' in fenster %}
+          offen
+        {% else %}
+          geschlossen
+        {% endif %}
+    - name: "DG Fensterstatus"
+      unique_id: dg_fensterstatus
+      state: >
+        {% set fenster = [
+          states('sensor.dg_bad_fensterr'),
+          states('sensor.dg_fe_kizi_ost_jannik'),
+          states('sensor.dg_fe_kizi_west_niklas')
+        ] %}
+        {% if 'open' in fenster %}
+          offen
+        {% elif fenster | select('ne','closed') | list | count > 0 %}
+          gekippt
+        {% else %}
+          geschlossen
+        {% endif %}
+    - name: "OG Fensterstatus"
+      unique_id: og_fensterstatus
+      state: >
+        {% set fenster = [
+          states('sensor.og_bad_fensterl'),
+          states('sensor.og_batuer_wozi_balkontuer'),
+          states('sensor.og_fe_zi_suedost_buero_sued'),
+          states('sensor.og_fewe_esszi'),
+          states('sensor.og_schzi_fensterost'),
+          states('sensor.hmip_srh_0007e0c99d4853'),
+          states('sensor.og_fe_kueche_nord')
+        ] %}
+        {% if 'open' in fenster %}
+          offen
+        {% elif fenster | select('ne','closed') | list | count > 0 %}
+          gekippt
+        {% else %}
+          geschlossen
+        {% endif %}
+    - name: "UG Fensterstatus"
+      unique_id: ug_fensterstatus
+      state: >
+        {% set fenster = [
+          states('sensor.ug_fe_zi_ost_heizraum'),
+          states('sensor.ug_keller_fenster'),
+          states('sensor.ug_fe_zi_sued_waschk')
+        ] %}
+        {% if 'open' in fenster %}
+          offen
+        {% elif fenster | select('ne','closed') | list | count > 0 %}
+          gekippt
+        {% else %}
+          geschlossen
+        {% endif %}
+    - name: "TH Fensterstatus"
+      unique_id: th_fensterstatus
+      state: >
+        {% set fenster = [
+          states('sensor.og_treppenh_fensterr'),
+          states('sensor.eg_treppenh_fensterr')
+        ] %}
+        {% if 'open' in fenster %}
+          offen
+        {% elif fenster | select('ne','closed') | list | count > 0 %}
+          gekippt
+        {% else %}
+          geschlossen
+        {% endif %}
+    - name: "Waschmaschinenstatus"
+      unique_id: waschmaschinen_status
+      state: >
+        {% set power = states('sensor.shellyplugsg3_e4b063e38f6c_power') | float(0) %}
+        {% if power > 10 %}
+          Läuft
+        {% elif power < 5 %}
+          Fertig
+        {% else %}
+          Standby
+        {% endif %}
+      icon: >
+        {% set power = states('sensor.shellyplugsg3_e4b063e38f6c_power') | float(0) %}
+        {% if power > 10 %}
+          mdi:washing-machine
+        {% elif power < 5 %}
+          mdi:check-circle
+        {% else %}
+          mdi:power-sleep
+        {% endif %}
+
+- binary_sensor:
+    - name: "Device not reachable since 5min"
+      state: >
+          {% set last_seen = state_attr('device_tracker.varta130202987', 'last_time_reachable') %}
+          {% if last_seen %}
+            {{ (as_timestamp(now()) - as_timestamp(last_seen)) > 300 }}
+          {% else %}
+            false
+          {% endif %}
+      device_class: problem

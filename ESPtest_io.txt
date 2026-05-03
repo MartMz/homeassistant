@@ -1,0 +1,51 @@
+esphome:
+  name: esptest
+  friendly_name: ESPtest
+
+esp32:
+  board: esp32-c3-devkitm-1
+  framework:
+    type: esp-idf
+
+# Enable logging
+logger:
+
+# Enable Home Assistant API
+api:
+  encryption:
+    key: "ipdbU3mLOArftoBVMOTxgpjOrxiBh/ggebFYEKmD4wk="
+
+ota:
+  - platform: esphome
+    password: "ae1e76806881eef9118a3a79ef08a495"
+
+wifi:
+  ssid: MERZ
+  password: 26signum3
+
+  # Enable fallback hotspot (captive portal) in case wifi connection fails
+  ap:
+    ssid: "Esptest Fallback Hotspot"
+    password: "v92HihmRZWVC"
+
+captive_portal:
+
+
+# LED als Schalter definieren
+switch:
+  - platform: gpio
+    pin: GPIO4     # Pin anpassen, wo deine LED mit Vorwiderstand hängt
+    name: "ESP LED rot"
+  - platform: gpio
+    pin: GPIO3     # Pin anpassen, wo deine LED mit Vorwiderstand hängt
+    name: "ESP LED orange"
+
+sensor:
+  - platform: adc
+    pin: GPIO0
+    name: "ESP32 Versorgungsspannung"
+    attenuation: 11db
+    update_interval: 30s
+    filters:
+      - multiply: 2.0   # Korrekturfaktor für Spannungsteiler (hier: 100k/100k)
+      - round: 2
