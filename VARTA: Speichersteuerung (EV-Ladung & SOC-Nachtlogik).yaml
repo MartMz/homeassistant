@@ -1,7 +1,7 @@
-alias: "VARTA: Speichersteuerung (EV-Ladung & SOC-Nachtlogik)"
+alias: "VARTA: Speichersteuerung (EV-Ladung & SOC-Nachtlogik) - v2"
 description: >-
-  Sperrt Entladung bei EV-Ladung oder nachts basierend auf dem SOC-Stand. SOC >
-  40: bis 3 Uhr, SOC 30-40: bis 4 Uhr, SOC < 30: bis 5 Uhr.
+  Sperrt Entladung bei EV-Ladung (inkl. Wartezeit auf Sonne) oder nachts. Sperrt
+  auch, wenn Wallbox auf "Überschuss" wartet.
 triggers:
   - entity_id:
       - sensor.myenergi_hausgarage_status
@@ -18,15 +18,21 @@ triggers:
   - entity_id: input_boolean.nachtabschaltung_deaktivieren
     trigger: state
 actions:
+  - variables:
+      ev_active_states:
+        - Charging
+        - Boosting
+        - Paused
+        - Waiting
+      ev_active: |
+        {{ states('sensor.myenergi_hausgarage_status') in ev_active_states or
+           states('sensor.myenergi_aussengarage_status') in ev_active_states }}
   - choose:
       - conditions:
           - condition: or
             conditions:
               - condition: template
-                value_template: >
-                  {{ states('sensor.myenergi_hausgarage_status') in ['Charging',
-                  'Boosting'] or
-                     states('sensor.myenergi_aussengarage_status') in ['Charging', 'Boosting'] }}
+                value_template: "{{ ev_active }}"
               - condition: and
                 conditions:
                   - condition: state
@@ -35,13 +41,9 @@ actions:
                   - condition: template
                     value_template: >
                       {% set soc = states('sensor.varta_soc') | float(0) %} {%
-                      set h = now().hour %} {% if soc > 40 %}
-                        {{ 0 <= h < 3 }}
-                      {% elif soc >= 30 %}
-                        {{ 0 <= h < 4 }}
-                      {% else %}
-                        {{ 0 <= h < 5 }}
-                      {% endif %}
+                      set h = now().hour %} {% if soc > 40 %} {{ 0 <= h < 3 }}
+                      {% elif soc >= 30 %} {{ 0 <= h < 4 }} {% else %} {{ 0 <= h
+                      < 5 }} {% endif %}
         sequence:
           - target:
               entity_id: input_select.auswahl_vartapulse_logik
@@ -50,10 +52,7 @@ actions:
             action: input_select.select_option
       - conditions:
           - condition: template
-            value_template: >
-              {{ states('sensor.myenergi_hausgarage_status') not in ['Charging',
-              'Boosting'] and
-                 states('sensor.myenergi_aussengarage_status') not in ['Charging', 'Boosting'] }}
+            value_template: "{{ not ev_active }}"
           - condition: or
             conditions:
               - condition: state
@@ -62,20 +61,12 @@ actions:
               - condition: template
                 value_template: >
                   {% set soc = states('sensor.varta_soc') | float(0) %} {% set h
-                  = now().hour %} {% if soc > 40 %}
-                    {{ h >= 3 }}
-                  {% elif soc >= 30 %}
-                    {{ h >= 4 }}
-                  {% else %}
-                    {{ h >= 5 }}
-                  {% endif %}
+                  = now().hour %} {% if soc > 40 %} {{ h >= 3 }} {% elif soc >=
+                  30 %} {{ h >= 4 }} {% else %} {{ h >= 5 }} {% endif %}
         sequence:
           - delay: "00:10:00"
           - condition: template
-            value_template: >
-              {{ states('sensor.myenergi_hausgarage_status') not in ['Charging',
-              'Boosting'] and
-                 states('sensor.myenergi_aussengarage_status') not in ['Charging', 'Boosting'] }}
+            value_template: "{{ not ev_active }}"
           - target:
               entity_id: input_select.auswahl_vartapulse_logik
             data:
