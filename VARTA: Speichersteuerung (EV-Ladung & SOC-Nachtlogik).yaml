@@ -1,11 +1,14 @@
-alias: "VARTA: Speichersteuerung (EV-Ladung & SOC-Nachtlogik) - v2"
+alias: "VARTA: Speichersteuerung (EV-Ladung & SOC-Nachtlogik) - v7"
 description: >-
-  Sperrt Entladung bei EV-Ladung (inkl. Wartezeit auf Sonne) oder nachts. Sperrt
-  auch, wenn Wallbox auf "Überschuss" wartet.
+  Sperrt Entladung bei EV-Ladung oder nachts.
+  Gibt Speicher frei, wenn alle aktiven Ladevorgänge beendet sind (auch bei gestecktem Kabel)
+  oder abends (nach 18 Uhr, PV < 1000W).
 triggers:
   - entity_id:
       - sensor.myenergi_hausgarage_status
       - sensor.myenergi_aussengarage_status
+    trigger: state
+  - entity_id: sensor.myenergi_mittelrot_power_generation
     trigger: state
   - at: "00:00:00"
     trigger: time
@@ -15,24 +18,58 @@ triggers:
     trigger: time
   - at: "05:00:00"
     trigger: time
+  - at: "18:00:00"
+    trigger: time
   - entity_id: input_boolean.nachtabschaltung_deaktivieren
     trigger: state
 actions:
   - variables:
-      ev_active_states:
-        - Charging
-        - Boosting
-        - Paused
-        - Waiting
-      ev_active: |
+      # Stati, die eine Sperre ERZWINGEN (Laden oder Warten auf Sonne)
+      ev_active_states: ['Charging', 'Boosting', 'Waiting for Surplus', 'Waiting', 'Paused']
+
+      # Prüfung: Ist mindestens eine Box aktiv am Laden oder Warten?
+      ev_is_active: >
         {{ states('sensor.myenergi_hausgarage_status') in ev_active_states or
            states('sensor.myenergi_aussengarage_status') in ev_active_states }}
+
+      # Abend-Regel: Nach 18 Uhr, wenig PV, kein aktiver Ladestrom (Charging/Boosting)
+      is_evening_release: >
+        {% set pv_power = states('sensor.myenergi_mittelrot_power_generation') | float(0) %}
+        {% set is_after_18 = now().hour >= 18 %}
+        {% set is_charging = states('sensor.myenergi_hausgarage_status') in ['Charging', 'Boosting'] or
+                             states('sensor.myenergi_aussengarage_status') in ['Charging', 'Boosting'] %}
+        {{ is_after_18 and pv_power < 1000 and not is_charging }}
+
+      current_logic: "{{ states('input_select.auswahl_vartapulse_logik') }}"
+      manual_override: "{{ current_logic == 'Auf- & Entladen sperren' }}"
+
   - choose:
+      # FALL 0: Manueller Override (z.B. "Auf- & Entladen sperren")
+      # Wird beendet, wenn KEINE Box mehr aktiv lädt/wartet ODER die Abend-Regel greift
       - conditions:
+          - condition: template
+            value_template: "{{ manual_override }}"
+        sequence:
           - condition: or
             conditions:
               - condition: template
-                value_template: "{{ ev_active }}"
+                value_template: "{{ not ev_is_active }}"
+              - condition: template
+                value_template: "{{ is_evening_release }}"
+          - target:
+              entity_id: input_select.auswahl_vartapulse_logik
+            data:
+              option: Automatikbetrieb
+            action: input_select.select_option
+
+      # FALL 1: SPERREN (Automatik-Modus)
+      - conditions:
+          - condition: template
+            value_template: "{{ not manual_override and not is_evening_release }}"
+          - condition: or
+            conditions:
+              - condition: template
+                value_template: "{{ ev_is_active }}"
               - condition: and
                 conditions:
                   - condition: state
@@ -40,19 +77,29 @@ actions:
                     state: "off"
                   - condition: template
                     value_template: >
-                      {% set soc = states('sensor.varta_soc') | float(0) %} {%
-                      set h = now().hour %} {% if soc > 40 %} {{ 0 <= h < 3 }}
-                      {% elif soc >= 30 %} {{ 0 <= h < 4 }} {% else %} {{ 0 <= h
-                      < 5 }} {% endif %}
+                      {% set soc = states('sensor.varta_soc') | float(0) %}
+                      {% set h = now().hour %}
+                      {% if soc > 40 %} {{ 0 <= h < 3 }}
+                      {% elif soc >= 30 %} {{ 0 <= h < 4 }}
+                      {% else %} {{ 0 <= h < 5 }}
+                      {% endif %}
         sequence:
           - target:
               entity_id: input_select.auswahl_vartapulse_logik
             data:
               option: Entladen sperren
             action: input_select.select_option
+
+      # FALL 2: FREIGEBEN (Automatikbetrieb wiederherstellen)
       - conditions:
           - condition: template
-            value_template: "{{ not ev_active }}"
+            value_template: "{{ not manual_override }}"
+          - condition: or
+            conditions:
+              - condition: template
+                value_template: "{{ not ev_is_active }}"
+              - condition: template
+                value_template: "{{ is_evening_release }}"
           - condition: or
             conditions:
               - condition: state
@@ -60,13 +107,17 @@ actions:
                 state: "on"
               - condition: template
                 value_template: >
-                  {% set soc = states('sensor.varta_soc') | float(0) %} {% set h
-                  = now().hour %} {% if soc > 40 %} {{ h >= 3 }} {% elif soc >=
-                  30 %} {{ h >= 4 }} {% else %} {{ h >= 5 }} {% endif %}
+                  {% set soc = states('sensor.varta_soc') | float(0) %}
+                  {% set h = now().hour %}
+                  {% if soc > 40 %} {{ h >= 3 }}
+                  {% elif soc >= 30 %} {{ h >= 4 }}
+                  {% else %} {{ h >= 5 }}
+                  {% endif %}
         sequence:
           - delay: "00:10:00"
+          # Sicherheits-Check: In den 10 Min darf kein Ladevorgang neu gestartet sein
           - condition: template
-            value_template: "{{ not ev_active }}"
+            value_template: "{{ not ev_is_active or is_evening_release }}"
           - target:
               entity_id: input_select.auswahl_vartapulse_logik
             data:
